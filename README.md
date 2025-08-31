@@ -13,22 +13,52 @@ Sistema que gera figuras LaTeX compiláveis a partir de legendas de papers cient
 
 ## 🛠️ Instalação
 
+### Método 1: Instalação Automática (Recomendado)
+
 1. **Clone/prepare o ambiente:**
    ```bash
    cd latex_mvp
    ```
 
-2. **Instale as dependências:**
+2. **Execute o script de configuração automática:**
+   ```bash
+   python setup.py
+   ```
+
+   Este script irá:
+   - ✅ Verificar versão do Python
+   - ✅ Configurar arquivo .env
+   - ✅ Instalar dependências Python
+   - ✅ Verificar ferramentas externas
+   - ✅ Testar funcionalidades básicas
+
+### Método 2: Instalação Manual
+
+1. **Configure o ambiente:**
+   ```bash
+   cd latex_mvp
+   ```
+
+2. **Configure variáveis de ambiente:**
+   ```bash
+   # Copie o arquivo de exemplo
+   cp .env.example .env
+
+   # Edite o arquivo .env com suas chaves
+   # NOTEPAD .env  # ou seu editor preferido
+   ```
+
+3. **Instale as dependências:**
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Instale Tectonic (compilador LaTeX):**
+4. **Instale Tectonic (compilador LaTeX):**
    - **Windows**: Baixe o executável de https://tectonic-typesetting.github.io/
    - Adicione ao PATH do sistema
    - Ou via Chocolatey: `choco install tectonic`
 
-4. **Instale ImageMagick (para conversão PDF→PNG):**
+5. **Instale ImageMagick (para conversão PDF→PNG):**
    - **Windows**: Baixe de https://imagemagick.org/script/download.php#windows
    - Durante instalação, marque "Install legacy utilities (e.g. convert)"
    - Ou via Chocolatey: `choco install imagemagick`
