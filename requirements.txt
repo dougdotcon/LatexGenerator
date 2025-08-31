@@ -1,0 +1,10 @@
+gradio==4.44.0
+openai==1.51.0
+requests==2.32.3
+Pillow==10.4.0
+scikit-image==0.24.0
+imagehash==4.3.1
+wand==0.6.13
+tectonic==0.15.0
+opencv-python==4.8.1.78
+python-dotenv==1.0.0
