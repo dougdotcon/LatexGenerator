@@ -1,160 +1,166 @@
-# 📊 Gerador de Figuras LaTeX - MVP
+# LaTeXGeneratorAI
 
-Sistema que gera figuras LaTeX compiláveis a partir de legendas de papers científicos usando IA via OpenRouter API.
+A professional system that generates compilable LaTeX figures for scientific papers using AI via OpenRouter API. It features automated compilation with Tectonic, rendering to PNG, and a web interface powered by Gradio.
 
-## 🚀 Funcionalidades
+## 🚀 Key Features
 
-- ✅ Geração de código LaTeX usando Claude 3.5 Sonnet via OpenRouter
-- ✅ Compilação automática com Tectonic
-- ✅ Renderização para PNG
-- ✅ Interface web simples com Gradio
-- 🔄 Avaliação visual SSIM (próxima versão)
-- 🎨 Pós-processamento com Nano Banana (planejado)
+- ✅ **AI-Powered Generation**: Uses Claude 3.5 Sonnet via OpenRouter to generate LaTeX code from captions
+- ✅ **Automated Compilation**: Compiles LaTeX to PDF via Tectonic, then converts to PNG via ImageMagick
+- ✅ **Image Analysis**: Upload existing charts for analysis with Gemini Vision, generating LaTeX based on visual inspection
+- ✅ **Web Interface**: Simple Gradio UI for easy interaction
+- ✅ **Visual Evaluation**: SSIM/MSE comparison between generated and target images (planned for next version)
 
-## 🛠️ Instalação
+## 🛠️ Installation
 
-### Método 1: Instalação Automática (Recomendado)
+### Prerequisites
 
-1. **Clone/prepare o ambiente:**
-   ```bash
-   cd latex_mvp
-   ```
+- Python 3.8 or higher
+- Tectonic (LaTeX compiler)
+- ImageMagick (for PDF to PNG conversion)
 
-2. **Execute o script de configuração automática:**
-   ```bash
+### Method 1: Automatic Setup (Recommended)
+
+1. **Navigate to the project directory:**
+   bash
+   cd latex_generator_ai
+   
+
+2. **Run the setup script:**
+   bash
    python setup.py
-   ```
+   
 
-   Este script irá:
-   - ✅ Verificar versão do Python
-   - ✅ Configurar arquivo .env
-   - ✅ Instalar dependências Python
-   - ✅ Verificar ferramentas externas
-   - ✅ Testar funcionalidades básicas
+   The script will:
+   - Verify Python version
+   - Configure environment variables
+   - Install Python dependencies
+   - Verify external tools (Tectonic, ImageMagick)
+   - Run basic functionality tests
 
-### Método 2: Instalação Manual
+### Method 2: Manual Setup
 
-1. **Configure o ambiente:**
-   ```bash
-   cd latex_mvp
-   ```
+1. **Clone the repository:**
+   bash
+   git clone <repository-url>
+   cd latex_generator_ai
+   
 
-2. **Configure variáveis de ambiente:**
-   ```bash
-   # Copie o arquivo de exemplo
+2. **Configure environment variables:**
+   bash
    cp .env.example .env
+   # Edit .env with your API keys and settings
+   
 
-   # Edite o arquivo .env com suas chaves
-   # NOTEPAD .env  # ou seu editor preferido
-   ```
-
-3. **Instale as dependências:**
-   ```bash
+3. **Install Python dependencies:**
+   bash
    pip install -r requirements.txt
-   ```
+   
 
-4. **Instale Tectonic (compilador LaTeX):**
-   - **Windows**: Baixe o executável de https://tectonic-typesetting.github.io/
-   - Adicione ao PATH do sistema
-   - Ou via Chocolatey: `choco install tectonic`
+4. **Install Tectonic:**
+   - **Windows**: Download from https://tectonic-typesetting.github.io/ or `choco install tectonic`
+   - **macOS**: `brew install tectonic`
+   - **Linux**: Use your package manager (e.g., `apt install tectonic`)
 
-5. **Instale ImageMagick (para conversão PDF→PNG):**
-   - **Windows**: Baixe de https://imagemagick.org/script/download.php#windows
-   - Durante instalação, marque "Install legacy utilities (e.g. convert)"
-   - Ou via Chocolatey: `choco install imagemagick`
+5. **Install ImageMagick:**
+   - **Windows**: Download from https://imagemagick.org/script/download.php (enable legacy utilities)
+   - **macOS**: `brew install imagemagick`
+   - **Linux**: `sudo apt install imagemagick`
 
-## 🎯 Como Usar
+## 🎯 Usage
 
-1. **Execute a aplicação:**
-   ```bash
+1. **Start the application:**
+   bash
    python app.py
-   ```
+   
 
-2. **Abra no navegador:**
-   - Acesse: http://localhost:7860
+2. **Open your browser:**
+   - Navigate to: http://localhost:7860
 
-3. **Funcionalidades principais:**
+3. **Main Features:**
 
-#### 📝 **Geração por Legenda**
-- Digite uma legenda descritiva
-- Escolha modelo LLM (Claude 3.5 Sonnet recomendado)
-- Opcional: Upload imagem alvo para avaliação SSIM
-- Exemplos:
-  - "Gráfico de densidade de partículas vs tempo em escala log-log"
-  - "Distribuição normal da altura da população brasileira"
-  - "Comparação da precisão entre métodos A, B e C"
+### 📝 **Caption-Based Generation**
+- Enter a descriptive caption for your figure
+- Select LLM model (Claude 3.5 Sonnet recommended)
+- Optional: Upload a target image for SSIM evaluation
+- Example captions:
+  - "Particle density vs time plot in log-log scale"
+  - "Normal distribution of Brazilian population height"
+  - "Accuracy comparison between methods A, B and C"
 
-#### 🔍 **Análise de Imagem (NOVO!)**
-- Upload uma imagem de gráfico existente
-- Sistema analisa automaticamente com Gemini Vision
-- Descreve tipo de gráfico, eixos, cores, estilo
-- Gera código LaTeX baseado na análise
-- Suporte para múltiplos formatos de imagem
+### 🔍 **Image Analysis**
+- Upload an existing chart image
+- System automatically analyzes it with Gemini Vision
+- Describes chart type, axes, colors, and style
+- Generates LaTeX code based on the analysis
+- Supports multiple image formats (PNG, JPG, JPEG)
 
-## 🏗️ Arquitetura
+## 🏗️ Architecture
 
-### Fluxo Principal:
-```
-Legenda → OpenRouter API → Código LaTeX → Tectonic → PDF → Wand → PNG → Gradio UI
-```
+### Main Flow:
 
-### Fluxo de Análise de Imagem:
-```
-Imagem → Gemini Vision → Análise → OpenRouter API → Código LaTeX → Render → UI
-```
+Caption → OpenRouter API → LaTeX Code → Tectonic → PDF → ImageMagick → PNG → Gradio UI
 
-### Sistema de Avaliação:
-```
-Imagem Gerada + Imagem Alvo → SSIM/MSE/PSNR/pHash → Relatório de Similaridade
-```
 
-## 📋 Stack Tecnológico
+### Image Analysis Flow:
+
+Image → Gemini Vision → Analysis → OpenRouter API → LaTeX Code → Render → UI
+
+
+### Evaluation Flow (Planned):
+
+Generated Image + Target Image → SSIM/MSE/PSNR/pHash → Similarity Report
+
+
+## 📋 Technology Stack
 
 - **Frontend/UI**: Gradio
 - **Backend**: Python 3.8+
-- **LLM API**: OpenRouter (Claude 3.5 Sonnet, GPT-4, etc.)
-- **Visão Computacional**: OpenRouter (Gemini 2.5 Flash, GPT-4 Vision)
-- **Compilação LaTeX**: Tectonic
-- **Processamento de Imagem**: Wand/Pillow/OpenCV
-- **Avaliação Visual**: scikit-image (SSIM/MSE/PSNR/pHash)
-- **Histórico**: JSON persistente
-- **Downloads**: Sistema de arquivos temporários
+- **LLM API**: OpenRouter (Claude 3.5 Sonnet, GPT-4o, etc.)
+- **Vision API**: Gemini Vision Pro
+- **LaTeX Compilation**: Tectonic
+- **Image Conversion**: ImageMagick/Wand
+- **Image Analysis**: SSIM, MSE, PSNR, pHash
 
-## 🔧 Configuração
+## ⚙️ Configuration
 
-A API key do OpenRouter já está configurada no código. Para usar outros modelos:
+The `.env` file should contain:
 
-```python
-# No arquivo app.py, linha ~18
-model="openai/gpt-4"  # ou "anthropic/claude-3-haiku", etc.
-```
+env
+# OpenRouter API Key (required)
+OPENROUTER_API_KEY=your_key_here
 
-## 📈 Roadmap
+# Optional: Gemini API Key for image analysis
+GEMINI_API_KEY=your_gemini_key_here
 
-### ✅ Versão Atual (v0.1)
-- Interface básica Gradio
-- Integração OpenRouter
-- Compilação LaTeX básica
-- Renderização PNG
+# Optional: Custom settings
+# TECTONIC_PATH=/path/to/tectonic
+# IMAGEMAGICK_PATH=/path/to/imagemagick
 
-### 🔄 Próximas Versões
-- **v0.2**: Avaliação SSIM e upload de imagem-alvo
-- **v0.3**: Integração Nano Banana para estilização
-- **v0.4**: Melhorias na UI e histórico de gerações
 
-## 🤝 Contribuição
+## 📦 Requirements
 
-Para melhorias:
-1. Fork o projeto
-2. Crie uma branch para sua feature
-3. Commit suas mudanças
-4. Push para a branch
-5. Abra um Pull Request
+See `requirements.txt` for full list. Key dependencies:
 
-## 📝 Licença
+- `gradio` for UI
+- `openrouter` (or generic OpenAI-compatible client)
+- `google-generativeai` for Gemini Vision
+- `wand` or `Pillow` for image processing
+- `python-dotenv` for environment management
 
-Este projeto é para fins educacionais e de pesquisa.
+## 🤝 Contributing
 
----
+Contributions are welcome! Please ensure:
+- Code follows PEP 8 style guide
+- Add tests for new features
+- Update documentation
 
-**Desenvolvido com ❤️ para facilitar a criação de figuras científicas em LaTeX**
+## 📄 License
+
+[Add your license information here]
+
+## 🆘 Support
+
+For issues or questions:
+- Check the logs in the console
+- Verify API keys in `.env`
+- Ensure Tectonic and ImageMagick are in your system PATH
